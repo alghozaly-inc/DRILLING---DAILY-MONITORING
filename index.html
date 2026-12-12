@@ -783,47 +783,38 @@ window.addEventListener("message", async function(event) {
   }
 });    
   </script>
-  <!-- TEMPORARY VIEWPORT DIAGNOSTIC -->
-<div id="viewportDiagnostic" style="
+  <!-- TEMPORARY PARENT VIEWPORT TEST -->
+<div id="parentDiagnostic" style="
   position:fixed;
-  left:8px;
-  bottom:110px;
-  z-index:999999;
+  top:10px;
+  left:10px;
+  z-index:9999999;
+  padding:10px;
   background:#101b2d;
   color:#00ff99;
   border:1px solid #00ff99;
   border-radius:8px;
-  padding:10px;
   font:12px monospace;
-  line-height:1.6;
-  box-shadow:0 3px 12px #000;
 ">
-  CHECKING DEVICE...
+  GITHUB VIEWPORT
 </div>
 
 <script>
-(function () {
-  function checkViewport() {
-    const data = {
-      innerWidth: window.innerWidth,
-      clientWidth: document.documentElement.clientWidth,
-      screenWidth: screen.width,
-      devicePixelRatio: window.devicePixelRatio,
-      mobile: window.matchMedia('(max-width: 767px)').matches
-    };
-
-    document.getElementById('viewportDiagnostic').innerHTML =
-      'DEVICE DIAGNOSTIC<br>' +
-      'Inner Width: ' + data.innerWidth + 'px<br>' +
-      'Client Width: ' + data.clientWidth + 'px<br>' +
-      'Screen Width: ' + data.screenWidth + 'px<br>' +
-      'DPR: ' + data.devicePixelRatio + '<br>' +
-      'Mobile: ' + data.mobile;
+(function(){
+  function showParentSize(){
+    document.getElementById('parentDiagnostic').innerHTML =
+      'GITHUB VIEWPORT<br>' +
+      'Inner: ' + window.innerWidth + 'px<br>' +
+      'Client: ' + document.documentElement.clientWidth + 'px<br>' +
+      'Screen: ' + screen.width + 'px<br>' +
+      'Mobile: ' +
+      window.matchMedia('(max-width:767px)').matches;
   }
 
-  checkViewport();
-  window.addEventListener('resize', checkViewport);
+  showParentSize();
+  window.addEventListener('resize', showParentSize);
 })();
+  
 </script>
 </body>
 </html>
