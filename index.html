@@ -783,38 +783,6 @@ window.addEventListener("message", async function(event) {
   }
 });    
   </script>
-  <!-- TEMPORARY PARENT VIEWPORT TEST -->
-<div id="parentDiagnostic" style="
-  position:fixed;
-  top:10px;
-  left:10px;
-  z-index:9999999;
-  padding:10px;
-  background:#101b2d;
-  color:#00ff99;
-  border:1px solid #00ff99;
-  border-radius:8px;
-  font:12px monospace;
-">
-  GITHUB VIEWPORT
-</div>
-
-<script>
-(function(){
-  function showParentSize(){
-    document.getElementById('parentDiagnostic').innerHTML =
-      'GITHUB VIEWPORT<br>' +
-      'Inner: ' + window.innerWidth + 'px<br>' +
-      'Client: ' + document.documentElement.clientWidth + 'px<br>' +
-      'Screen: ' + screen.width + 'px<br>' +
-      'Mobile: ' +
-      window.matchMedia('(max-width:767px)').matches;
-  }
-
-  showParentSize();
-  window.addEventListener('resize', showParentSize);
-})();
   
-</script>
 </body>
 </html>
