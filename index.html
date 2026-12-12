@@ -783,6 +783,55 @@ window.addEventListener("message", async function(event) {
   }
 });    
   </script>
+
+  <!-- =========================
+       MOBILE GUARD
+       Detects desktop-site viewport on a physically narrow device.
+       Does not change viewport, iframe, layout, or browser settings.
+  ========================= -->
+<script>
+  (function () {
+    const notice = document.getElementById("mobileGuardNotice");
+    const closeButton = document.getElementById("mobileGuardClose");
+    if (!notice) return;
+
+    let dismissed = false;
+
+    function checkMobileViewport() {
+      // Use the shorter physical screen dimension so portrait and landscape
+      // phones are both recognized without treating ordinary desktops as phones.
+      const shortScreenSide = Math.min(
+        Number(window.screen && window.screen.width) || 0,
+        Number(window.screen && window.screen.height) || 0,
+      );
+      const viewportWidth = Number(window.innerWidth) || 0;
+      const isNarrowDevice = shortScreenSide > 0 && shortScreenSide <= 600;
+      const desktopLayoutOnPhone = isNarrowDevice && viewportWidth >= 768;
+
+      notice.hidden = dismissed || !desktopLayoutOnPhone;
+
+      if (desktopLayoutOnPhone) {
+        notice.setAttribute("data-viewport-state", "desktop-on-mobile");
+      } else {
+        notice.removeAttribute("data-viewport-state");
+      }
+    }
+
+    if (closeButton) {
+      closeButton.addEventListener("click", function () {
+        dismissed = true;
+        notice.hidden = true;
+      });
+    }
+
+    window.addEventListener("resize", checkMobileViewport, { passive: true });
+    window.addEventListener("orientationchange", checkMobileViewport, {
+      passive: true,
+    });
+    checkMobileViewport();
+  })();
+</script>
+
   
 </body>
 </html>
