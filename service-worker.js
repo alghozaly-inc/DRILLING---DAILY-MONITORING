@@ -1,5 +1,5 @@
 
-const CACHE_NAME = 'drilling-monitor-v4.7.4';
+const CACHE_NAME = 'drilling-monitor-v4.7.5';
 
 const APP_FILES = [
   './',
